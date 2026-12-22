@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+    The path provided below has to start and end with a slash "/".
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="سوق: متجر إلكتروني مبني بـ Flutter وSupabase وStripe.">
+  <meta name="theme-color" content="#0E2A27">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="سوق">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>سوق</title>
+  <link rel="manifest" href="manifest.json">
+
+  <!--
+    شاشة التحميل: بتظهر فوراً (HTML عادي) لحد ما Flutter يرسم أول شاشة،
+    بدل صفحة بيضا فاضية. لما يجهز التطبيق بتختفي بتلاشي.
+  -->
+  <style>
+    html, body { margin: 0; height: 100%; background: #F1F4F2; }
+    #splash {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; align-items: center; justify-content: center;
+      background: #0E2A27;
+      transition: opacity 400ms cubic-bezier(.23, 1, .32, 1);
+    }
+    #splash.hide { opacity: 0; pointer-events: none; }
+    #splash .gate {
+      width: 56px; height: 72px;
+      background: #E9A23B;
+      border-radius: 28px 28px 8px 8px;
+      position: relative;
+      animation: breathe 1.4s ease-in-out infinite;
+    }
+    #splash .gate::after {
+      content: ""; position: absolute;
+      left: 50%; bottom: 9px; transform: translateX(-50%);
+      width: 24px; height: 34px;
+      background: #0E2A27;
+      border-radius: 12px 12px 0 0;
+    }
+    @keyframes breathe {
+      0%, 100% { transform: translateY(0); opacity: 1; }
+      50% { transform: translateY(-4px); opacity: .85; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #splash .gate { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="splash" aria-label="جارٍ التحميل" role="progressbar"><div class="gate"></div></div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var s = document.getElementById('splash');
+      if (!s) return;
+      s.classList.add('hide');
+      setTimeout(function () { s.remove(); }, 450);
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

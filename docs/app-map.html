@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>خريطة بناء أي تطبيق</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@500&display=block" rel="stylesheet">
+<style>
+  :root{
+    --ground:#F1F4F2; --ink:#0E2A27; --brand:#0F766E; --saffron:#E9A23B;
+    --muted:#566663; --line:#E5EBE9; --inkSoft:#B9CCC8; --tint:#DCEBE6; --sand:#F5E6CC;
+    --red:#9B2C2C; --redTint:#F3E1E1;
+  }
+  @page { size: 108mm 192mm; margin: 11mm 9mm 12mm; background: var(--ground); }
+  @page :first { margin: 0; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; }
+  body{
+    font-family:'Readex Pro',sans-serif; color:var(--ink);
+    font-size:9.6pt; line-height:1.75; background:var(--ground);
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  code,.mono{ font-family:'IBM Plex Mono',monospace; font-size:8.2pt; direction:ltr; unicode-bidi:isolate; }
+  code{ background:#fff; border:1px solid var(--line); border-radius:5px; padding:0 4px; }
+
+  /* ---------- الغلاف ---------- */
+  .cover{
+    height:192mm; background:var(--ink); color:#fff; position:relative; overflow:hidden;
+    padding:16mm 11mm 14mm; display:flex; flex-direction:column; page-break-after:always;
+  }
+  .cover .brand{ color:var(--inkSoft); font-weight:600; font-size:10pt; letter-spacing:.2px; }
+  .gates{ display:flex; align-items:flex-end; gap:4mm; margin:auto 0 9mm; }
+  .gate{ border-radius:100mm 100mm 3mm 3mm; position:relative; }
+  .gate::after{ content:""; position:absolute; left:50%; bottom:3mm; transform:translateX(-50%);
+    width:38%; height:42%; background:var(--ink); border-radius:20mm 20mm 0 0; }
+  .g1{ width:17mm; height:27mm; background:var(--brand); }
+  .g2{ width:22mm; height:38mm; background:var(--saffron); }
+  .g3{ width:17mm; height:31mm; background:#2B4A46; }
+  .cover h1{ font-size:24pt; line-height:1.3; margin:0 0 3mm; font-weight:700; }
+  .cover p{ color:var(--inkSoft); margin:0; font-size:10pt; line-height:1.7; }
+  .cover .foot{ margin-top:8mm; padding-top:4mm; border-top:1px solid rgba(255,255,255,.12);
+    color:var(--inkSoft); font-size:8pt; display:flex; justify-content:space-between; }
+
+  /* ---------- الأقسام ---------- */
+  section{ page-break-before:always; }
+  .sec-head{ display:flex; align-items:flex-end; gap:3.5mm; margin-bottom:4mm; }
+  .sec-num{ width:11mm; height:14mm; background:var(--ink); color:var(--saffron);
+    border-radius:6mm 6mm 2mm 2mm; display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:12pt; flex:none; padding-top:1.5mm; }
+  .sec-head h2{ margin:0; font-size:15pt; line-height:1.25; font-weight:700; }
+  .sec-head small{ display:block; color:var(--muted); font-size:8.4pt; font-weight:400; margin-top:1mm; }
+  h3{ font-size:10.8pt; margin:5mm 0 2mm; font-weight:700; break-after:avoid; page-break-after:avoid; }
+  p{ margin:0 0 2.5mm; }
+  .lead{ color:var(--muted); }
+
+  .card{ background:#fff; border-radius:4mm; padding:3.5mm 4mm; margin-bottom:2.5mm; break-inside:avoid; }
+  .callout{ background:var(--ink); color:#fff; border-radius:4mm; padding:3.4mm 4mm; margin:3mm 0; break-inside:avoid; }
+  .callout b{ color:var(--saffron); }
+  .callout .k{ color:var(--inkSoft); font-size:8.2pt; display:block; margin-bottom:1mm; }
+  .note{ background:var(--sand); border-radius:4mm; padding:3mm 4mm; margin:3mm 0; break-inside:avoid; }
+
+  /* جدول التشبيه */
+  .analogy{ display:grid; grid-template-columns:1fr; gap:1.2mm; }
+  .an{ background:#fff; border-radius:3.5mm; padding:1.2mm 3.5mm; line-height:1.45; display:flex; align-items:center; gap:3mm; break-inside:avoid; }
+  .an .ic{ width:5.4mm; height:6.8mm; border-radius:4mm 4mm 1.2mm 1.2mm; background:var(--tint); flex:none; }
+  .an:nth-child(3n+2) .ic{ background:var(--sand); }
+  .an:nth-child(3n+3) .ic{ background:#E3E8F0; }
+  .an .t{ font-weight:600; }
+  .an .s{ color:var(--muted); font-size:8.4pt; }
+  .an .tool{ margin-inline-start:auto; font-size:8pt; color:var(--brand); font-weight:600; direction:ltr; text-align:left; white-space:nowrap; }
+
+  /* خط زمني / خطوات */
+  .steps{ position:relative; margin:2mm 0 3mm; }
+  .step{ position:relative; padding-inline-start:9mm; padding-bottom:3.2mm; break-inside:avoid; }
+  .step::before{ content:""; position:absolute; inset-inline-start:2.6mm; top:5mm; bottom:-0.5mm; width:.5mm; background:var(--line); }
+  .step:last-child::before{ display:none; }
+  .dot{ position:absolute; inset-inline-start:0; top:.6mm; width:5.6mm; height:5.6mm; border-radius:50%;
+    background:var(--brand); color:#fff; font-size:7.4pt; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .step .h{ font-weight:600; }
+  .step .b{ color:var(--muted); font-size:8.8pt; }
+  .step .b .mono, .step .b code{ color:var(--ink); }
+
+  /* المراحل اللي عملناها */
+  .phase{ display:flex; gap:3mm; background:#fff; border-radius:3.5mm; padding:2.6mm 3.5mm; margin-bottom:2mm; break-inside:avoid; }
+  .phase .n{ font-family:'IBM Plex Mono',monospace; color:var(--saffron); font-weight:500; font-size:9pt; width:5mm; flex:none; padding-top:.3mm; }
+  .phase .h{ font-weight:600; }
+  .phase .b{ color:var(--muted); font-size:8.6pt; line-height:1.65; }
+
+  /* الأدوار */
+  .roles{ display:grid; grid-template-columns:1fr 1fr; gap:2mm; margin:2mm 0 4mm; }
+  .role{ background:#fff; border-radius:3.5mm; padding:2.8mm 3.2mm; break-inside:avoid; }
+  .role .h{ font-weight:700; font-size:9.4pt; }
+  .role .b{ color:var(--muted); font-size:8.2pt; line-height:1.6; }
+  .role.dark{ background:var(--ink); color:#fff; } .role.dark .b{ color:var(--inkSoft); }
+
+  /* المفاتيح */
+  .key{ background:#fff; border-radius:4mm; padding:3.2mm 3.8mm; margin-bottom:2.5mm; break-inside:avoid; border-inline-start:1.4mm solid var(--brand); }
+  .key.secret{ border-inline-start-color:var(--red); }
+  .key .top{ display:flex; align-items:center; gap:2mm; margin-bottom:1.2mm; }
+  .key .name{ font-weight:700; }
+  .tag{ font-size:7.2pt; font-weight:600; border-radius:10mm; padding:.2mm 2.4mm; margin-inline-start:auto; }
+  .tag.pub{ background:var(--tint); color:var(--brand); }
+  .tag.sec{ background:var(--redTint); color:var(--red); }
+  .kv{ display:flex; gap:2mm; font-size:8.4pt; line-height:1.7; }
+  .kv span:first-child{ color:var(--muted); width:14mm; flex:none; }
+
+  /* الخريطة */
+  .map-step{ display:flex; gap:3mm; margin-bottom:2.4mm; break-inside:avoid; }
+  .map-step .arch{ width:9mm; height:11.5mm; flex:none; background:var(--ink); color:var(--saffron);
+    border-radius:5mm 5mm 1.6mm 1.6mm; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:9.5pt; padding-top:1mm; }
+  .map-step.star .arch{ background:var(--saffron); color:var(--ink); }
+  .map-step .body{ background:#fff; border-radius:3.5mm; padding:2.4mm 3.4mm; flex:1; }
+  .map-step .h{ font-weight:700; }
+  .map-step ul{ margin:.6mm 0 0; padding-inline-start:4mm; color:var(--muted); font-size:8.5pt; line-height:1.65; }
+
+  /* القواعد */
+  .rule{ display:flex; gap:3mm; align-items:flex-start; background:#fff; border-radius:3.5mm; padding:2.8mm 3.5mm; margin-bottom:2mm; break-inside:avoid; }
+  .rule .n{ width:6.5mm; height:6.5mm; border-radius:50%; background:var(--saffron); color:var(--ink); font-weight:700; font-size:8.4pt;
+    display:flex; align-items:center; justify-content:center; flex:none; margin-top:.3mm; }
+  .rule .h{ font-weight:600; }
+  .rule .b{ color:var(--muted); font-size:8.4pt; }
+
+  ul.plain{ margin:0; padding-inline-start:4.5mm; } ul.plain li{ margin-bottom:1mm; }
+  .toc .row{ display:flex; align-items:center; gap:3mm; background:#fff; border-radius:3.5mm; padding:2.6mm 3.5mm; margin-bottom:2mm; }
+  .toc .row .n{ font-family:'IBM Plex Mono',monospace; color:var(--saffron); font-weight:500; width:5mm; }
+  .toc .row .s{ color:var(--muted); font-size:8.2pt; margin-inline-start:auto; }
+
+  .end{ page-break-before:always; text-align:center; padding-top:40mm; }
+  .end .g2{ margin:0 auto 6mm; }
+</style>
+</head>
+<body>
+
+<!-- ======================= الغلاف ======================= -->
+<div class="cover">
+  <div class="brand">سوق</div>
+  <div class="gates"><div class="gate g1"></div><div class="gate g2"></div><div class="gate g3"></div></div>
+  <h1>خريطة بناء<br>أي تطبيق</h1>
+  <p>كل اللي تعلّمناه ونحنا عم نبني متجر "سوق": تسجيل الدخول، الدفع، المفاتيح، والترتيب اللي بتمشي عليه بأي مشروع جديد.</p>
+  <div class="foot"><span>Flutter · Supabase · Stripe</span><span>2026</span></div>
+</div>
+
+<!-- ======================= المحتويات ======================= -->
+<section style="page-break-before:auto">
+  <div class="sec-head"><div class="sec-num">0</div><h2>المحتويات<small>اقرأها بالترتيب أول مرة، وبعدين ارجع لأي جزء</small></h2></div>
+  <div class="toc">
+    <div class="row"><span class="n">1</span><span>الصورة الكبيرة</span><span class="s">التشبيه</span></div>
+    <div class="row"><span class="n">2</span><span>شو بنينا بـ "سوق"</span><span class="s">10 مراحل</span></div>
+    <div class="row"><span class="n">3</span><span>قصة تسجيل الدخول</span><span class="s">Auth + RLS</span></div>
+    <div class="row"><span class="n">4</span><span>قصة الدفع</span><span class="s">Stripe</span></div>
+    <div class="row"><span class="n">5</span><span>المفاتيح: شو ومن وين ووين</span><span class="s">6 مفاتيح</span></div>
+    <div class="row"><span class="n">6</span><span>الخريطة لأي تطبيق</span><span class="s">12 خطوة</span></div>
+    <div class="row"><span class="n">7</span><span>القواعد الذهبية</span><span class="s">9 قواعد</span></div>
+  </div>
+  <div class="note">التفاصيل التقنية لكل خطوة (الكود والأوامر) موجودة بملف <code>LEARNING.md</code> داخل المشروع.</div>
+</section>
+
+<!-- ======================= 1 ======================= -->
+<section>
+  <div class="sec-head"><div class="sec-num">1</div><h2>الصورة الكبيرة<small>التطبيق كأنه محل حقيقي</small></h2></div>
+  <div class="callout">
+    <span class="k">أهم قاعدة بكل الخريطة</span>
+    التطبيق بيوصل لإيد كل الناس، وأي حدا بيقدر يفتحه ويعدّل فيه. عشان هيك <b>أي إشي مهم (سعر، صلاحية، دفع) بيتقرر بالسيرفر، مش بالتطبيق.</b>
+  </div>
+  <div class="analogy">
+    <div class="an"><div class="ic"></div><div><div class="t">التطبيق</div><div class="s">واجهة المحل اللي بيشوفها الزبون</div></div><div class="tool">Flutter</div></div>
+    <div class="an"><div class="ic"></div><div><div class="t">قاعدة البيانات</div><div class="s">المستودع والدفاتر</div></div><div class="tool">Supabase</div></div>
+    <div class="an"><div class="ic"></div><div><div class="t">تسجيل الدخول</div><div class="s">بطاقة الزبون على الباب</div></div><div class="tool">Auth</div></div>
+    <div class="an"><div class="ic"></div><div><div class="t">الحماية</div><div class="s">الأقفال على كل رف</div></div><div class="tool">RLS</div></div>
+    <div class="an"><div class="ic"></div><div><div class="t">دوال السيرفر</div><div class="s">موظفين المكتب الخلفي</div></div><div class="tool">Edge Functions</div></div>
+    <div class="an"><div class="ic"></div><div><div class="t">الدفع</div><div class="s">البنك وجهاز البطاقة</div></div><div class="tool">Stripe</div></div>
+    <div class="an"><div class="ic"></div><div><div class="t">الصور</div><div class="s">مخزن خاص بالصور</div></div><div class="tool">Storage</div></div>
+    <div class="an"><div class="ic"></div><div><div class="t">التحديث المباشر</div><div class="s">جرس بيرن لما يصير إشي</div></div><div class="tool">Realtime</div></div>
+    <div class="an"><div class="ic"></div><div><div class="t">الاستضافة</div><div class="s">عنوان المحل بالشارع</div></div><div class="tool">Hosting</div></div>
+  </div>
+</section>
+
+<!-- ======================= 2 ======================= -->
+<section>
+  <div class="sec-head"><div class="sec-num">2</div><h2>شو بنينا بـ "سوق"<small>من الصفر لمتجر كامل</small></h2></div>
+  <div class="phase"><span class="n">0</span><div><div class="h">التجهيز</div><div class="b">مشروع Flutter ومشروع Supabase، وربطناهم بملف <code>env.json</code>.</div></div></div>
+  <div class="phase"><span class="n">1</span><div><div class="h">تصميم القاعدة</div><div class="b">4 جداول: profiles و products و orders و order_items، وقفلناهم كلهم بـ RLS.</div></div></div>
+  <div class="phase"><span class="n">2</span><div><div class="h">تسجيل الدخول</div><div class="b">إنشاء حساب، دخول، خروج، جدول البروفايل، وحماية الصفحات.</div></div></div>
+  <div class="phase"><span class="n">3</span><div><div class="h">التصميم</div><div class="b">تصميم "أقواس السوق"، مع أنيميشن بكل مكان وتنقّل بالسحب.</div></div></div>
+  <div class="phase"><span class="n">4</span><div><div class="h">المنتجات</div><div class="b">أقسام، بحث، صور حقيقية، وصفحة منتج بصورة بتكبر.</div></div></div>
+  <div class="phase"><span class="n">5</span><div><div class="h">السلة</div><div class="b">محفوظة بالجهاز، كميات، سحب للحذف، وشريط الشحن المجاني.</div></div></div>
+  <div class="phase"><span class="n">6</span><div><div class="h">الدفع والطلبات</div><div class="b">صفحة دفع Stripe، الطلب بينعمل بالسيرفر، إيصال مطبوع، وتتبّع الطلب.</div></div></div>
+  <div class="phase"><span class="n">7</span><div><div class="h">لوحة الأدمن</div><div class="b">إحصائيات، تأكيد الشحن، إضافة منتجات ورفع صور.</div></div></div>
+  <div class="phase"><span class="n">8</span><div><div class="h">Realtime</div><div class="b">حالة الطلب بتتغيّر عند الزبون فوراً لما الأدمن يكبس "تم الشحن".</div></div></div>
+  <div class="phase"><span class="n">9</span><div><div class="h">اللمسات الأخيرة</div><div class="b">أيقونة، شاشة تحميل، إلغاء الطلب، و README لـ GitHub.</div></div></div>
+</section>
+
+<!-- ======================= 3 ======================= -->
+<section>
+  <div class="sec-head"><div class="sec-num">3</div><h2>قصة تسجيل الدخول<small>كيف التطبيق بيعرف مين إنت</small></h2></div>
+  <div class="card"><b>التشبيه:</b> نادي رياضي. بتسجّل مرة وبياخدوا معلوماتك وبيعطوك <b>بطاقة عضوية</b>. كل مرة بتيجي بتفرجي البطاقة، وما بتعيد التسجيل.</div>
+
+  <h3>شو بيصير بالزبط</h3>
+  <div class="steps">
+    <div class="step"><span class="dot">1</span><div class="h">إنشاء حساب</div><div class="b">الإيميل وكلمة السر بيروحوا لـ Supabase Auth. كلمة السر بتنحفظ مشفّرة، وحتى إنت كصاحب المشروع ما بتقدر تشوفها.</div></div>
+    <div class="step"><span class="dot">2</span><div class="h">سطر بجدول البروفايل</div><div class="b">Supabase بيعمل المستخدم بجدوله <code>auth.users</code>، وTrigger (دالة بتشتغل لحالها) بيعمل سطر بجدولنا <code>profiles</code> فيه الاسم والدور.</div></div>
+    <div class="step"><span class="dot">3</span><div class="h">الدخول = بطاقة العضوية</div><div class="b">Supabase بيرجّع "توكن" (JWT). التطبيق بيحفظه وبيبعته مع كل طلب للقاعدة.</div></div>
+    <div class="step"><span class="dot">4</span><div class="h">القاعدة بتعرفك</div><div class="b">من التوكن بتعرف مين إنت (<code>auth.uid()</code>)، وسياسات RLS بتقول: "اعطيه إشياءه هو بس".</div></div>
+  </div>
+
+  <h3>الحماية على طبقتين</h3>
+  <div class="roles">
+    <div class="role"><div class="h">بالتطبيق</div><div class="b">الـ Router بيمنع الزائر يفتح صفحة الدفع. للراحة بس، لأنه ممكن يتجاوز.</div></div>
+    <div class="role dark"><div class="h">بالقاعدة</div><div class="b">RLS هي الحماية الحقيقية. حتى لو حدا تجاوز التطبيق، ما بياخد إشي مش إله.</div></div>
+  </div>
+
+  <h3>مين مسؤول ومين عميل؟</h3>
+  <div class="steps">
+    <div class="step"><span class="dot">1</span><div class="h">الكل بيبلّش "عميل"</div><div class="b">عمود <code>role</code> بجدول <code>profiles</code> قيمته الافتراضية <code>customer</code>.</div></div>
+    <div class="step"><span class="dot">2</span><div class="h">الترقية من القاعدة بس</div><div class="b">صاحب المشروع بيغيّر <code>role</code> لـ <code>admin</code> من SQL Editor. ما في زر بالتطبيق، وما حدا بيقدر يرقّي حاله.</div></div>
+    <div class="step"><span class="dot">3</span><div class="h">القاعدة بتفحص</div><div class="b">دالة <code>is_admin()</code> جوّا سياسات RLS بتقرر: الأدمن بيشوف كل الطلبات وبيعدّل المنتجات، والعميل إشياءه بس.</div></div>
+    <div class="step"><span class="dot">4</span><div class="h">التطبيق بيعرض حسب الدور</div><div class="b">إذا الدور admin بتظهر "لوحة التحكم" بحسابي. هاد للعرض بس، والحماية الحقيقية بالخطوة 3.</div></div>
+  </div>
+
+  <h3>تعلّمنا من المشاكل</h3>
+  <ul class="plain">
+    <li>الصفحة المفتوحة بـ <code>push</code> ما بيعيد الـ Router فحصها، فلازم ننقل الزبون بإيدنا بعد الدخول.</li>
+    <li>إذا "تأكيد الإيميل" شغّال، التسجيل ما بيعطي جلسة مباشرة، والزبون لازم يأكد من إيميله أول.</li>
+  </ul>
+</section>
+
+<!-- ======================= 4 ======================= -->
+<section>
+  <div class="sec-head"><div class="sec-num">4</div><h2>قصة الدفع<small>من كبسة "ادفع" لحد "تم الدفع"</small></h2></div>
+  <div class="roles">
+    <div class="role"><div class="h">التطبيق</div><div class="b">الزبون. بيقول "بدي هاد × 2" بس.</div></div>
+    <div class="role"><div class="h">القاعدة</div><div class="b">الموظف اللي بيكتب الفاتورة من لائحة الأسعار.</div></div>
+    <div class="role dark"><div class="h">Edge Function</div><div class="b">الكاشير، وهو الوحيد اللي معه مفتاح البنك.</div></div>
+    <div class="role"><div class="h">Stripe</div><div class="b">البنك وجهاز البطاقة.</div></div>
+  </div>
+
+  <h3>المسار</h3>
+  <div class="steps">
+    <div class="step"><span class="dot">1</span><div class="h">الزبون بيكبس "ادفع"</div><div class="b">التطبيق بينادي <code>place_order</code> بالمنتجات والعنوان، والقاعدة بتحسب السعر بنفسها. بينعمل طلب حالته "بانتظار الدفع".</div></div>
+    <div class="step"><span class="dot">2</span><div class="h">الكاشير بيفتح صفحة دفع</div><div class="b">Edge Function بتاخد المفتاح السري من الخزنة وبتطلب من Stripe صفحة دفع، وبترجّع الرابط للتطبيق.</div></div>
+    <div class="step"><span class="dot">3</span><div class="h">الزبون بيدفع عند Stripe</div><div class="b">على صفحة Stripe الرسمية. إحنا ما بنشوف رقم البطاقة أبداً.</div></div>
+    <div class="step"><span class="dot">4</span><div class="h">الرجوع والتأكيد</div><div class="b">Stripe بيرجّع الزبون لصفحة النجاح. التطبيق بيسأل الكاشير، والكاشير بيسأل Stripe. إذا دفع: الطلب "مدفوع" والمخزون بينقص.</div></div>
+    <div class="step"><span class="dot">5</span><div class="h">الجرس (Webhook)</div><div class="b">احتياط: Stripe بيتصل بالسيرفر لحاله، فلو الزبون سكّر المتصفح، الطلب لسا بيصير مدفوع.</div></div>
+  </div>
+
+  <h3>ليش كل هالتعقيد؟</h3>
+  <div class="card"><b>ليش السيرفر بيحسب السعر؟</b><br><span class="lead">لو التطبيق بيبعت السعر، حدا بيعدّله وبيكتب "سنت واحد".</span></div>
+  <div class="card"><b>ليش ما بنثق بصفحة النجاح؟</b><br><span class="lead">أي حدا بيقدر يكتب الرابط بإيده بدون ما يدفع.</span></div>
+  <div class="card"><b>ليش الـ Webhook موقّع؟</b><br><span class="lead">عشان ما حدا يتنكّر إنه Stripe ويقول "فلان دفع".</span></div>
+</section>
+
+<!-- ======================= 5 ======================= -->
+<section>
+  <div class="sec-head"><div class="sec-num">5</div><h2>المفاتيح<small>شو هي، من وين بتجيبها، ووين بتحطها</small></h2></div>
+  <div class="callout"><span class="k">القاعدة</span>المفتاح <b>العام</b> = رقم حسابك، عادي يكون بالتطبيق. المفتاح <b>السري</b> = كلمة السر، بالسيرفر بس.</div>
+
+  <div class="key"><div class="top"><span class="name">رابط المشروع</span><span class="tag pub">عام</span></div>
+    <div class="kv"><span>شكله</span><span class="mono">https://….supabase.co</span></div>
+    <div class="kv"><span>من وين</span><span>Supabase ← Project Settings ← API</span></div>
+    <div class="kv"><span>وين</span><span><code>env.json</code> بالتطبيق</span></div></div>
+
+  <div class="key"><div class="top"><span class="name">مفتاح Supabase العام</span><span class="tag pub">عام</span></div>
+    <div class="kv"><span>شكله</span><span class="mono">sb_publishable_…</span></div>
+    <div class="kv"><span>من وين</span><span>Supabase ← API Keys</span></div>
+    <div class="kv"><span>وين</span><span><code>env.json</code> بالتطبيق (محمي بـ RLS)</span></div></div>
+
+  <div class="key secret"><div class="top"><span class="name">مفتاح Supabase السري</span><span class="tag sec">سري جداً</span></div>
+    <div class="kv"><span>شكله</span><span class="mono">service_role</span></div>
+    <div class="kv"><span>وين</span><span>ولا مكان. Supabase بيعطيه للـ Edge Functions لحاله.</span></div></div>
+
+  <div class="key secret"><div class="top"><span class="name">مفتاح Stripe السري</span><span class="tag sec">سري جداً</span></div>
+    <div class="kv"><span>شكله</span><span class="mono">sk_test_… / rk_test_…</span></div>
+    <div class="kv"><span>من وين</span><span>Stripe ← API keys ← Create secret key</span></div>
+    <div class="kv"><span>وين</span><span>Supabase ← Edge Functions ← Secrets</span></div></div>
+
+  <div class="key secret"><div class="top"><span class="name">سر الـ Webhook</span><span class="tag sec">سري</span></div>
+    <div class="kv"><span>شكله</span><span class="mono">whsec_…</span></div>
+    <div class="kv"><span>من وين</span><span>Stripe ← Webhooks ← Signing secret</span></div>
+    <div class="kv"><span>وين</span><span>Supabase ← Edge Functions ← Secrets</span></div></div>
+
+  <div class="key"><div class="top"><span class="name">مفتاح Stripe العام</span><span class="tag pub">عام</span></div>
+    <div class="kv"><span>شكله</span><span class="mono">pk_test_…</span></div>
+    <div class="kv"><span>وين</span><span>ما احتجناه، لأن صفحة Stripe Checkout ما بتلزمه.</span></div></div>
+
+  <h3>قواعد المفاتيح</h3>
+  <ul class="plain">
+    <li><code>env.json</code> موجود بـ <code>.gitignore</code>، فما بيطلع على GitHub. اللي بيطلع هو <code>env.example.json</code> بأمثلة فاضية.</li>
+    <li><b>test</b> = بنك وهمي. لما تنشر للناس بتبدّلها بمفاتيح <b>live</b>.</li>
+    <li>إذا مفتاح سري انكشف (بشات، بصورة، بـ GitHub): احذفه واعمل واحد جديد.</li>
+  </ul>
+</section>
+
+<!-- ======================= 6 ======================= -->
+<section>
+  <div class="sec-head"><div class="sec-num">6</div><h2>الخريطة لأي تطبيق<small>امشي بالترتيب، كل خطوة بتعتمد على اللي قبلها</small></h2></div>
+
+  <div class="map-step"><div class="arch">1</div><div class="body"><div class="h">الفكرة والشاشات</div><ul><li>شو المشكلة؟ ومين المستخدم؟</li><li>ارسم الشاشات الرئيسية.</li><li>حدد الأدوار: مين بيعمل شو؟</li></ul></div></div>
+  <div class="map-step"><div class="arch">2</div><div class="body"><div class="h">التجهيز</div><ul><li>مشروع Flutter ومشروع Supabase.</li><li><code>env.json</code> بـ <code>.gitignore</code> من أول يوم.</li><li><code>git init</code></li></ul></div></div>
+  <div class="map-step star"><div class="arch">3</div><div class="body"><div class="h">تصميم القاعدة (أهم خطوة)</div><ul><li>كل "شي" بالتطبيق = جدول.</li><li>"واحد عنده كذا" = جدول منفصل مربوط.</li><li>المصاري بالسنتات.</li><li>RLS على كل جدول فوراً.</li></ul></div></div>
+  <div class="map-step"><div class="arch">4</div><div class="body"><div class="h">تسجيل الدخول</div><ul><li>Auth وجدول <code>profiles</code> وTrigger.</li><li>عمود <code>role</code> للصلاحيات.</li><li>سياسات: كل واحد بيشوف إشياءه.</li></ul></div></div>
+  <div class="map-step"><div class="arch">5</div><div class="body"><div class="h">التصميم والهوية</div><ul><li>الألوان والخطوط بملف واحد (Theme).</li><li>قطع مشتركة بدل تكرار الكود.</li></ul></div></div>
+  <div class="map-step"><div class="arch">6</div><div class="body"><div class="h">الميزات الأساسية</div><ul><li>اعرض البيانات، وبعدين الإضافة والتعديل.</li><li>المجلدات: data و application و presentation.</li></ul></div></div>
+  <div class="map-step star"><div class="arch">7</div><div class="body"><div class="h">منطق السيرفر</div><ul><li>شغلة بيانات بس ← دالة بالقاعدة (RPC).</li><li>بدها مفتاح سري أو خدمة خارجية ← Edge Function.</li></ul></div></div>
+  <div class="map-step"><div class="arch">8</div><div class="body"><div class="h">الدفع (إذا في)</div><ul><li>Stripe Checkout + Edge Function + Webhook.</li><li>المفتاح السري بالـ Secrets.</li></ul></div></div>
+  <div class="map-step"><div class="arch">9</div><div class="body"><div class="h">الملفات والصور</div><ul><li>Storage bucket وسياسات: مين بيرفع ومين بيقرا.</li><li>بالجدول بتحفظ رابط الصورة، مش الصورة.</li></ul></div></div>
+  <div class="map-step"><div class="arch">10</div><div class="body"><div class="h">التحديث المباشر</div><ul><li>Realtime على الجداول اللي بتتغيّر: طلبات، رسائل، إشعارات.</li></ul></div></div>
+  <div class="map-step"><div class="arch">11</div><div class="body"><div class="h">اللمسات الأخيرة</div><ul><li>شاشات التحميل والأخطاء والصفحات الفاضية.</li><li>أيقونة واسم وشاشة بداية.</li><li>فحص الأمان: Supabase ← Advisors.</li></ul></div></div>
+  <div class="map-step"><div class="arch">12</div><div class="body"><div class="h">النشر</div><ul><li>GitHub: README وصور شاشة، وتأكد ولا مفتاح سري طالع.</li><li>استضافة: <code>flutter build web</code> ثم Firebase Hosting أو Netlify أو Vercel.</li><li>قبل الناس الحقيقيين: تأكيد الإيميل، حماية كلمات السر، ومفاتيح live.</li></ul></div></div>
+</section>
+
+<!-- ======================= 7 ======================= -->
+<section>
+  <div class="sec-head"><div class="sec-num">7</div><h2>القواعد الذهبية<small>إذا نسيت كل إشي، تذكّر هدول</small></h2></div>
+  <div class="rule"><span class="n">1</span><div><div class="h">التطبيق ما بيتقرر فيه إشي مهم</div><div class="b">السيرفر هو الحَكَم.</div></div></div>
+  <div class="rule"><span class="n">2</span><div><div class="h">RLS على كل جدول، من أول يوم</div><div class="b">الجدول مقفول لحد ما تفتحه بسياسة.</div></div></div>
+  <div class="rule"><span class="n">3</span><div><div class="h">المفاتيح السرية بالسيرفر بس</div><div class="b">أبداً بالتطبيق ولا GitHub ولا الشات.</div></div></div>
+  <div class="rule"><span class="n">4</span><div><div class="h">المصاري بالسنتات</div><div class="b">الكمبيوتر بيغلط بالكسور، والأرقام الصحيحة ما فيها غلط.</div></div></div>
+  <div class="rule"><span class="n">5</span><div><div class="h">ما في حذف للأشياء المهمة</div><div class="b">بنخفيها بدل ما نحذفها، عشان الطلبات القديمة تضل مربوطة فيها.</div></div></div>
+  <div class="rule"><span class="n">6</span><div><div class="h">صورة عن السعر وقت الشراء</div><div class="b">لو تغيّر السعر بكرا، الطلبات القديمة بتضل صح.</div></div></div>
+  <div class="rule"><span class="n">7</span><div><div class="h">العملية لازم تكون آمنة لو صارت مرتين</div><div class="b">زي تسجيل الدفع: لو انندهت مرتين، ما بيصير إشي غلط.</div></div></div>
+  <div class="rule"><span class="n">8</span><div><div class="h">ما بنثق بالرابط</div><div class="b">وصولك لصفحة "تم الدفع" مش دليل إنك دفعت.</div></div></div>
+  <div class="rule"><span class="n">9</span><div><div class="h">كل خطوة بنجرّبها قبل اللي بعدها</div><div class="b">الغلط الصغير بيكبر إذا بنينا فوقه.</div></div></div>
+</section>
+
+<div class="end">
+  <div class="gate g2"></div>
+  <div style="font-weight:700;font-size:13pt">بالتوفيق بمشروعك الجاي</div>
+  <div class="lead" style="font-size:8.6pt;margin-top:2mm">ارجع لهاد الملف كل ما تبلّش تطبيق جديد.</div>
+</div>
+
+</body>
+</html>
