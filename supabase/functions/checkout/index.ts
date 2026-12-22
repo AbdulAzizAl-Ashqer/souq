@@ -19,9 +19,13 @@ const admin = createClient(
   Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
 );
 
-// المواقع المسموح نرجع عليها بعد الدفع (حماية من روابط خبيثة)
-const allowedOrigins = (Deno.env.get("ALLOWED_ORIGINS") ??
-  "http://localhost:5000").split(",").map((s) => s.trim());
+// المواقع المسموح نرجع عليها بعد الدفع (حماية من روابط خبيثة).
+// الرابط بيشمل المسار، لأن نسخة الديمو على GitHub Pages تحت /souq
+const allowedOrigins = [
+  ...(Deno.env.get("ALLOWED_ORIGINS") ?? "").split(","),
+  "http://localhost:5000",
+  "https://abdulazizal-ashqer.github.io/souq",
+].map((s) => s.trim().replace(/\/+$/, "")).filter(Boolean);
 
 const cors = {
   "Access-Control-Allow-Origin": "*",

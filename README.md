@@ -6,7 +6,12 @@
 
 **A full-stack, Arabic-first e-commerce app built with Flutter, Supabase and Stripe.**
 
+### [Try the live demo](https://abdulazizal-ashqer.github.io/souq/)
+
+Create an account, add items to the cart, and pay with the Stripe test card `4242 4242 4242 4242` (any future date, any CVC). No real money is charged.
+
 [![CI](https://github.com/AbdulAzizAl-Ashqer/souq/actions/workflows/ci.yml/badge.svg)](https://github.com/AbdulAzizAl-Ashqer/souq/actions/workflows/ci.yml)
+[![Deploy](https://github.com/AbdulAzizAl-Ashqer/souq/actions/workflows/deploy-web.yml/badge.svg)](https://abdulazizal-ashqer.github.io/souq/)
 ![Flutter](https://img.shields.io/badge/Flutter-3.29-02569B?logo=flutter&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%7C%20RLS%20%7C%20Edge%20Functions-3ECF8E?logo=supabase&logoColor=white)
 ![Stripe](https://img.shields.io/badge/Stripe-Checkout-635BFF?logo=stripe&logoColor=white)

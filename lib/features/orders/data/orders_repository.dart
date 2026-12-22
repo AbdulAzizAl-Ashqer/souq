@@ -62,9 +62,17 @@ class OrdersRepository {
     final data = await _invoke({
       'action': 'create',
       'order_id': orderId,
-      'origin': Uri.base.origin,
+      'origin': _appBaseUrl(),
     });
     return Uri.parse(data['url'] as String);
+  }
+
+  /// رابط التطبيق بدون الـ # (مثلاً https://site.io/souq) عشان Stripe يرجعنا عليه
+  static String _appBaseUrl() {
+    final path = Uri.base.path
+        .replaceFirst(RegExp(r'index\.html$'), '')
+        .replaceFirst(RegExp(r'/+$'), '');
+    return '${Uri.base.origin}$path';
   }
 
   /// بترجّع حالة الطلب بعد ما سألنا Stripe
