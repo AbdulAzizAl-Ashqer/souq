@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar">
 <head>
   <!--
     If you are serving your web app in a path other than the root, change the
@@ -23,6 +23,13 @@
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
+  <!-- اتصال مبكر بالسيرفرات اللي التطبيق رح يحتاجها: محرك الرسم والخطوط وSupabase -->
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://mtsnjyehdadkxhxfaknv.supabase.co" crossorigin>
+
+  <link rel="preload" href="main.dart.js" as="script">
+
   <title>سوق</title>
   <link rel="manifest" href="manifest.json">
 
@@ -31,7 +38,7 @@
     بدل صفحة بيضا فاضية. لما يجهز التطبيق بتختفي بتلاشي.
   -->
   <style>
-    html, body { margin: 0; height: 100%; background: #F1F4F2; }
+    html, body { margin: 0; height: 100%; background: #F1F4F2; overflow: hidden; }
     #splash {
       position: fixed; inset: 0; z-index: 9999;
       display: flex; align-items: center; justify-content: center;
